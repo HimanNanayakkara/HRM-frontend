@@ -9,6 +9,7 @@ import Projects from "./pages/projects/Projects";
 import Users from "./pages/users/Users";
 import Jobs from "./pages/jobs/Jobs";
 import { ProtectedRoute } from "./ProtectedRoute";
+import DepartmentDetails from "./pages/departments/components/DepartmentDetails";
 
 function App() {
     return (
@@ -18,6 +19,7 @@ function App() {
                 <Route path="/dashboard" element={<Dashboard/>} />
                 <Route path="/employees" element={<ProtectedRoute requiredRoles={["ADMIN", "HR"]}><Employees /></ProtectedRoute>} />
                 <Route path="/departments" element={<ProtectedRoute requiredRoles={["ADMIN", "HR"]}><Departments /></ProtectedRoute>} />
+                <Route path="/departments/:departmentId" element={<ProtectedRoute requiredRoles={["ADMIN", "HR"]}><DepartmentDetails /></ProtectedRoute>} />
                 <Route path="/tasks" element={<ProtectedRoute requiredRoles={["ADMIN", "HR", "MANAGER"]}><Tasks /></ProtectedRoute>} />
                 <Route path="/projects" element={<ProtectedRoute requiredRoles={["ADMIN", "MANAGER"]}><Projects /></ProtectedRoute>} />
                 <Route path="/jobs" element={<ProtectedRoute requiredRoles={["ADMIN", "HR"]}><Jobs /></ProtectedRoute>} />

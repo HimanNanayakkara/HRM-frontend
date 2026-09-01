@@ -20,7 +20,7 @@ import { getEmployees } from "../../service/employeeService";
 import CreateDepartmentModal from "./components/CreateDepartmentModal";
 import EditDepartmentModal from "./components/EditDepartmentModal";
 import DeleteDepartmentDialog from "./components/DeleteDepartmentDialog";
-
+import { useNavigate } from "react-router-dom";
 
 export default function Departments() {
     const [departments, setDepartments] = useState<Department[]>([]);
@@ -30,6 +30,7 @@ export default function Departments() {
     const [search, setSearch] = useState("");
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [selectedDepartment, setSelectedDepartment] = useState<Department | null>(null);
+    const navigate = useNavigate();
 
     // Modal states
     const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -103,9 +104,8 @@ export default function Departments() {
     };
 
     const handleView = (department: Department) => {
-        console.log("View department:", department);
+        navigate(`/departments/${department.id}`);
         handleCloseMenu();
-        // TODO: Open view modal
     };
 
     const handleEdit = (department: Department) => {
@@ -472,8 +472,6 @@ export default function Departments() {
                                         <Pen size={16} style={{ marginRight: 8 }} />
                                         <Typography variant="body2">Edit</Typography>
                                     </MenuItem>
-
-                                    <Divider />
 
                                     <MenuItem
                                         onClick={() => handleDelete(department)}
